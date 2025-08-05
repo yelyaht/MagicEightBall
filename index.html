@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Magic Eight Ball</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: radial-gradient(circle, #2d2d2d, #000);
+      color: #39ff14;
+      text-align: center;
+      padding: 50px;
+    }
+    .eight-ball {
+      border: 5px solid #39ff14;
+      border-radius: 50%;
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      color: white;
+      font-size: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔮 Magic Eight Ball 🔮</h1>
+  <div class="eight-ball" id="ballResponse">Ask a question...</div>
+
+  <script>
+    let responses = [
+      "Yes, definitely.",
+      "Outlook not so good.",
+      "Ask again later.",
+      "Signs point to yes.",
+      "Don't count on it.",
+      "It is certain.",
+      "Very doubtful.",
+      "Reply hazy, try again."
+    ];
+
+    let keepPlaying = true;
+
+    while (keepPlaying) {
+      let question = prompt("Ask the Magic Eight Ball a yes or no question:");
+      
+      if (question === null || question.trim() === "") {
+        alert("You must ask a question!");
+        continue;
+      }
+
+      let index = Math.floor(Math.random() * responses.length);
+      let answer = responses[index];
+
+      alert("🎱 " + answer);
+      document.getElementById("ballResponse").innerHTML = answer;
+
+      let again = prompt("Would you like to ask another question? (yes/no)");
+      if (again === null || again.toLowerCase() !== "yes") {
+        keepPlaying = false;
+        alert("Thanks for playing!");
+        document.getElementById("ballResponse").innerHTML = "Come back soon...";
+      }
+    }
+  </script>
+</body>
+</html>
